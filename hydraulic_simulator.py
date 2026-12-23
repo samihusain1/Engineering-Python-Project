@@ -16,10 +16,13 @@ def get_positive_number(message, unit, maximum, minimum=0):
 
             if not math.isfinite(value):
                 print("Error: Enter a finite number.")
-            elif value < minimum or value <= 0:
-                print(f"Error: Value must be greater than {minimum} {unit}.")
+
+            elif value <= 0 or value < minimum:
+                print(f"Error: Value must be at least {minimum} {unit}.")
+
             elif value > maximum:
                 print(f"Error: Maximum allowed value is {maximum} {unit}.")
+
             else:
                 return value
 
@@ -35,8 +38,11 @@ def calculate_hydraulic_result(input_force, input_area, output_area):
     if not all(math.isfinite(v) for v in values):
         raise ValueError("All values must be finite.")
 
-    if input_force <= 0 or input_area < MIN_AREA or output_area < MIN_AREA:
-        raise ValueError("Force and areas must be positive and within limits.")
+    if input_force <= 0:
+        raise ValueError("Input force must be greater than zero.")
+
+    if input_area < MIN_AREA or output_area < MIN_AREA:
+        raise ValueError("Piston areas must be at least the minimum allowed value.")
 
     if input_force > MAX_FORCE:
         raise ValueError("Input force exceeds the allowed limit.")
@@ -48,8 +54,10 @@ def calculate_hydraulic_result(input_force, input_area, output_area):
     input_area_m2 = input_area * 0.0001
     output_area_m2 = output_area * 0.0001
 
-    # Calculate pressure and output force
+    # Calculate hydraulic pressure
     pressure = input_force / input_area_m2
+
+    # Calculate output force using Pascal's law
     output_force = pressure * output_area_m2
 
     if not math.isfinite(pressure) or not math.isfinite(output_force):
@@ -60,7 +68,7 @@ def calculate_hydraulic_result(input_force, input_area, output_area):
 
 def display_results(input_force, input_area, output_area,
                     pressure, output_force):
-    """Display the calculated hydraulic results."""
+    """Display hydraulic calculation results."""
 
     print("\n========== CALCULATION RESULTS ==========")
     print(f"Input force:        {input_force:.2f} N")
@@ -125,9 +133,11 @@ def main():
 
         if choice == "1":
             run_calculation()
+
         elif choice == "2":
             print("\nThank you for using the simulator!")
             break
+
         else:
             print("Invalid choice. Please select 1 or 2.")
 
