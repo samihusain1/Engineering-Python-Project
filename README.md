@@ -2,9 +2,11 @@
 ### Engineering Python Project
 
 ## 1. Project Overview
+
 The Hydraulic System Simulator is an engineering application developed using Python. It is based on Pascal's Law and calculates the output force in a hydraulic system consisting of two connected pistons with different areas.
 
 ## 2. Engineering Problem
+
 This project belongs to Mechanical Engineering and focuses on hydraulic systems.
 
 The program calculates the output force produced by a hydraulic piston when an input force is applied to another piston.
@@ -46,43 +48,74 @@ P = F1 / A1
 6. The program calculates hydraulic pressure and output force.
 7. The results are displayed with their units.
 
-## 5. Example Results
+## 5. Actual Program Execution
+
+The following examples show the program inputs and expected outputs.
 
 ### Example 1
 
-**Inputs:**
-- Input force = 20 N
-- Input piston area = 2 cm²
-- Output piston area = 10 cm²
+**User Inputs:**
+
+```text
+Choose an option (1 or 2): 1
+Enter input piston area (cm^2): 2
+Enter output piston area (cm^2): 10
+Enter applied input force (N): 20
+```
+
+**Program Output:**
+
+```text
+========== CALCULATION RESULTS ==========
+Input force:        20.00 N
+Input piston area:  2.000000 cm^2
+Output piston area: 10.000000 cm^2
+Hydraulic pressure: 100000.00 Pa
+Output force:       100.00 N
+
+The output force is greater than the input force.
+=========================================
+```
 
 **Expected Results:**
-- Hydraulic pressure = 100,000 Pa
-- Output force = 100 N
-
-**Program Results:**
 - Hydraulic pressure = 100,000 Pa
 - Output force = 100 N
 
 ### Example 2
 
-**Inputs:**
-- Input force = 50 N
-- Input piston area = 5 cm²
-- Output piston area = 15 cm²
+**User Inputs:**
+
+```text
+Choose an option (1 or 2): 1
+Enter input piston area (cm^2): 5
+Enter output piston area (cm^2): 15
+Enter applied input force (N): 50
+```
+
+**Program Output:**
+
+```text
+========== CALCULATION RESULTS ==========
+Input force:        50.00 N
+Input piston area:  5.000000 cm^2
+Output piston area: 15.000000 cm^2
+Hydraulic pressure: 100000.00 Pa
+Output force:       150.00 N
+
+The output force is greater than the input force.
+=========================================
+```
 
 **Expected Results:**
 - Hydraulic pressure = 100,000 Pa
 - Output force = 150 N
 
-**Program Results:**
-- Hydraulic pressure = 100,000 Pa
-- Output force = 150 N
-
-Both examples agree with the expected mathematical results.
+Both examples match the expected mathematical results.
 
 ## 6. Input Validation
 
 The program handles invalid inputs by:
+
 - Rejecting negative and zero values.
 - Rejecting non-numerical inputs.
 - Rejecting infinite and NaN values.
@@ -92,6 +125,7 @@ The program handles invalid inputs by:
 ## 7. Assumptions and Limitations
 
 The program assumes:
+
 - The hydraulic fluid is incompressible.
 - Pressure is transmitted equally throughout the fluid.
 - There are no energy losses due to friction or leakage.
@@ -114,9 +148,12 @@ python hydraulic_simulator.py
 Select option 1 to calculate the output force or option 2 to exit.
 
 ## 9. Technologies Used
+
 - Python 3
 - Math module
 
-## 10. Project File
+## 10. Project Files
 
-`hydraulic_simulator.py` – Main program containing the hydraulic calculations and input validation.
+- `hydraulic_simulator.py` – Main program containing the hydraulic calculations and input validation.
+- `README.md` – Project description, mathematical method, examples, and limitations.
+- `.gitignore` – Specifies files excluded from Git tracking.
