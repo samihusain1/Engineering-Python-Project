@@ -1,13 +1,13 @@
 
 import math
 
+# Input limits
+MIN_AREA = 0.000001
+MAX_AREA = 1_000_000
+MAX_FORCE = 1_000_000_000
 
-# Maximum allowed input values
-MAX_AREA = 1_000_000       # cm^2
-MAX_FORCE = 1_000_000_000  # N
 
-
-def get_positive_number(message, unit, maximum):
+def get_positive_number(message, unit, maximum, minimum=0):
     """Read and validate a positive numerical input."""
 
     while True:
@@ -15,9 +15,9 @@ def get_positive_number(message, unit, maximum):
             value = float(input(f"{message} ({unit}): "))
 
             if not math.isfinite(value):
-                print("Error: Please enter a valid finite number.")
-            elif value <= 0:
-                print("Error: Value must be greater than zero.")
+                print("Error: Enter a finite number.")
+            elif value < minimum or value <= 0:
+                print(f"Error: Value must be greater than {minimum} {unit}.")
             elif value > maximum:
                 print(f"Error: Maximum allowed value is {maximum} {unit}.")
             else:
@@ -28,14 +28,15 @@ def get_positive_number(message, unit, maximum):
 
 
 def calculate_hydraulic_result(input_force, input_area, output_area):
-    """Calculate output force and pressure using Pascal's law."""
+    """Calculate pressure and output force using Pascal's law."""
 
-    if not all(math.isfinite(v) for v in
-               [input_force, input_area, output_area]):
-        raise ValueError("All values must be finite numbers.")
+    values = [input_force, input_area, output_area]
 
-    if input_force <= 0 or input_area <= 0 or output_area <= 0:
-        raise ValueError("All values must be greater than zero.")
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError("All values must be finite.")
+
+    if input_force <= 0 or input_area < MIN_AREA or output_area < MIN_AREA:
+        raise ValueError("Force and areas must be positive and within limits.")
 
     if input_force > MAX_FORCE:
         raise ValueError("Input force exceeds the allowed limit.")
@@ -43,29 +44,30 @@ def calculate_hydraulic_result(input_force, input_area, output_area):
     if input_area > MAX_AREA or output_area > MAX_AREA:
         raise ValueError("Piston area exceeds the allowed limit.")
 
-    # Convert piston areas from cm^2 to m^2
+    # Convert areas from cm^2 to m^2
     input_area_m2 = input_area * 0.0001
     output_area_m2 = output_area * 0.0001
 
-    # Calculate hydraulic pressure in Pascals
+    # Calculate pressure and output force
     pressure = input_force / input_area_m2
-
-    # Calculate output force using Pascal's law
     output_force = pressure * output_area_m2
+
+    if not math.isfinite(pressure) or not math.isfinite(output_force):
+        raise ValueError("Calculated result is outside numerical limits.")
 
     return pressure, output_force
 
 
 def display_results(input_force, input_area, output_area,
                     pressure, output_force):
-    """Display the hydraulic system calculation results."""
+    """Display the calculated hydraulic results."""
 
     print("\n========== CALCULATION RESULTS ==========")
-    print(f"Input force:       {input_force:.2f} N")
-    print(f"Input piston area: {input_area:.2f} cm^2")
-    print(f"Output piston area:{output_area:.2f} cm^2")
-    print(f"Hydraulic pressure:{pressure:.2f} Pa")
-    print(f"Output force:      {output_force:.2f} N")
+    print(f"Input force:        {input_force:.2f} N")
+    print(f"Input piston area:  {input_area:.6f} cm^2")
+    print(f"Output piston area: {output_area:.6f} cm^2")
+    print(f"Hydraulic pressure: {pressure:.2f} Pa")
+    print(f"Output force:       {output_force:.2f} N")
 
     if output_area > input_area:
         print("\nThe output force is greater than the input force.")
@@ -78,20 +80,20 @@ def display_results(input_force, input_area, output_area,
 
 
 def run_calculation():
-    """Collect inputs, perform calculations, and show results."""
+    """Collect inputs and perform the hydraulic calculation."""
 
     print("\n--- Hydraulic System Calculator ---")
 
     input_area = get_positive_number(
-        "Enter the input piston area", "cm^2", MAX_AREA
+        "Enter input piston area", "cm^2", MAX_AREA, MIN_AREA
     )
 
     output_area = get_positive_number(
-        "Enter the output piston area", "cm^2", MAX_AREA
+        "Enter output piston area", "cm^2", MAX_AREA, MIN_AREA
     )
 
     input_force = get_positive_number(
-        "Enter the applied input force", "N", MAX_FORCE
+        "Enter applied input force", "N", MAX_FORCE
     )
 
     try:
@@ -109,7 +111,7 @@ def run_calculation():
 
 
 def main():
-    """Run the main program menu."""
+    """Display the main menu and control the program."""
 
     print("=========================================")
     print("       HYDRAULIC SYSTEM SIMULATOR")
